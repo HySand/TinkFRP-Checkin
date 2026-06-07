@@ -25,3 +25,12 @@ jobs:
           TINKFRP_USERNAME: ${{ secrets.TINKFRP_USERNAME }}
           TINKFRP_PASSWORD: ${{ secrets.TINKFRP_PASSWORD }}
         run: python scripts/tinkfrp_checkin.py
+
+  keepalive-workflow:
+    name: Keepalive Workflow
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: liskin/gh-workflow-keepalive@main

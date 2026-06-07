@@ -1,0 +1,27 @@
+name: TinkFRP Check-in
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 00:30 UTC = 08:30 Asia/Shanghai
+    - cron: "30 0 * * *"
+
+jobs:
+  checkin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run check-in
+        env:
+          TINKFRP_USERNAME: ${{ secrets.TINKFRP_USERNAME }}
+          TINKFRP_PASSWORD: ${{ secrets.TINKFRP_PASSWORD }}
+        run: python scripts/tinkfrp_checkin.py
